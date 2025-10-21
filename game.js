@@ -1,9 +1,9 @@
-import * as littlejs from "./dist/littlejs.esm.min.js"
-
 function gameInit()
 {
     // called once after the engine starts up
     // setup the game
+
+    new Player();
 }
 
 function gameUpdate()
@@ -28,8 +28,8 @@ function gameRenderPost()
 {
     // called after objects are rendered
     // draw effects or hud that appear above all objects
-    littlejs.drawTextScreen('LittleJS Engine', littlejs.mainCanvasSize.scale(.5), 80);
+    drawTextScreen('LittleJS Engine', mainCanvasSize.scale(.5), 80);
 }
 
-littlejs.engineInit(gameInit, gameUpdate, gameUpdatePost, gameRender, gameRenderPost);
+engineInit(gameInit, gameUpdate, gameUpdatePost, gameRender, gameRenderPost);
 
