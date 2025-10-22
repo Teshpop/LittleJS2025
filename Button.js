@@ -2,6 +2,7 @@ class Button extends EngineObject
 {
     constructor() {
         super();
+
     }
 
     update()

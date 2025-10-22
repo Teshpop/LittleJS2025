@@ -1,10 +1,14 @@
 class Player extends EngineObject
 {
-    constructor()
+    constructor(pos, size)
     {
-        super(vec2(0), vec2(2), tile(0), 0, WHITE);
+        super(pos, size, tile(0), 0, WHITE);
+
+        this.setCollision()
 
         this.movementVelocity = 10.0;
+
+        this.isActive = false;
     }
 
     update()
@@ -12,14 +16,23 @@ class Player extends EngineObject
         super.update();
 
         // update player
-        this.movement();
+        if(this.isActive)
+        {
+            this.movement();
+        }
+        else
+        {
+            this.velocity = vec2(0);
+        }
+
     }
+
+    setIsActive(active) { this.isActive = active; }
 
     movement()
     {
         const moveInput = keyDirection().clampLength(1);
 
-        this.velocity.x = moveInput.x * timeDelta * this.movementVelocity;
-        this.velocity.y = moveInput.y * timeDelta * this.movementVelocity;
+        this.velocity = moveInput.scale(this.movementVelocity * timeDelta);
     }
 }
