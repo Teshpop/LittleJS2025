@@ -6,9 +6,13 @@ class Player extends EngineObject
 
         this.setCollision()
 
+        this.renderOrder = 1;
+
         this.movementVelocity = 10.0;
 
         this.isActive = false;
+
+        this.tag = "player"
     }
 
     update()
@@ -16,7 +20,7 @@ class Player extends EngineObject
         super.update();
 
         // update player
-        if(this.isActive)
+        if(this.isActive && !door.doorOpening)
         {
             this.movement();
         }
