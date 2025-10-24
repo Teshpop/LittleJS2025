@@ -8,6 +8,8 @@ function gameInit()
     canvasClearColor = rgb(0, 0.027, 0.071);
 
     LoadScene("menu");
+
+    new PostProcessPlugin(televisionShader);
 }
 
 function gameUpdate()
@@ -17,6 +19,12 @@ function gameUpdate()
 
     playerSplit();
     changePlayer();
+
+    // Reset current level
+    if(keyWasPressed("KeyR"))
+    {
+        LoadScene(currentLevel);
+    }
 }
 
 function gameUpdatePost()
@@ -29,11 +37,6 @@ function gameRender()
 {
     // called before objects are rendered
     // draw any background effects that appear behind objects
-
-    if(currentLevel === "level_1")
-    {
-        console.log("xd")
-    }
 }
 
 function gameRenderPost()

@@ -21,13 +21,8 @@ const creditsScene = () => {
 
     const text2 = document.createElement('h2');
     text2.className = 'text';
-    text2.textContent = 'fulanito - titulo de la musica';
+    text2.textContent = "Fell by Studio Meow Meow (CC BY) \n https://thricedotted.itch.io/looptober-2021-variety-pack";
     contTexts.appendChild(text2);
-
-    const text3 = document.createElement('h2');
-    text3.className = 'text';
-    text3.textContent = 'fulanito - titulo de los sfx';
-    contTexts.appendChild(text3);
 
     // Menu Button
     const buttonMenu = document.createElement('button');

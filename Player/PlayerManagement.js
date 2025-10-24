@@ -4,21 +4,25 @@ const playerSplit = () => {
         if (instancesPlayer.length < 5)
         {
             const lastPlayer = instancesPlayer[currentIndex];
-            lastPlayer.setIsActive(false);
 
-            // Nueva posición y tamaño
-            const newSize = lastPlayer.size.scale(0.75);
-            const offset = vec2(lastPlayer.size.x * 1.5, 0); // aparece a la derecha
-            const spawnPos = lastPlayer.pos.add(offset);
+            if(lastPlayer)
+            {
+                lastPlayer.setIsActive(false);
 
-            // Crear nuevo instancia
-            const currentPlayer = new Player(spawnPos, newSize);
-            currentPlayer.setIsActive(true);
+                // Nueva posición y tamaño
+                const newSize = lastPlayer.size.scale(0.75);
+                const offset = vec2(lastPlayer.size.x * 1.5, 0); // aparece a la derecha
+                const spawnPos = lastPlayer.pos.add(offset);
 
-            instancesPlayer.push(currentPlayer);
+                // Crear nuevo instancia
+                const currentPlayer = new Player(spawnPos, newSize);
+                currentPlayer.setIsActive(true);
 
-            // Actualizar posesion del jugador
-            currentIndex = instancesPlayer.length - 1;
+                instancesPlayer.push(currentPlayer);
+
+                // Actualizar posesion del jugador
+                currentIndex = instancesPlayer.length - 1;
+            }
         }
         else
         {

@@ -11,7 +11,17 @@ let currentLevel = "menu";
 let buttons = [];
 let door;
 
+// Music
+const backgroundMusic = new SoundWave("./Assets/Music/Fell.mp3")
+
 const initLevel = () => {
+    setCameraPos(initialCameraPos);
+    setCameraScale(initialCameraScale);
+
+    instancesPlayer = [];
+    buttons = [];
+    door = null;
+
     // Setup first player
     const firstInstace = new Player(vec2(0, -7), vec2(playerSize));
     firstInstace.setIsActive(true);

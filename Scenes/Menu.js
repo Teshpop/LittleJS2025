@@ -30,6 +30,8 @@ const menuScene = () => {
     buttonStart.addEventListener('click', () => {
         LoadScene("level_1")
 
+        backgroundMusic.play(null, 1, 1, 1, true);
+
         ui.remove()
         title.remove();
         contButtons.remove();
