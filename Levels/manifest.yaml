@@ -1,0 +1,6 @@
+# Fracta — packs de niveles instalados.
+# Cada entrada es una carpeta dentro de Levels/ que contiene un pack.yaml.
+# Para añadir un pack nuevo (por ejemplo, de la comunidad) basta con copiar su
+# carpeta aquí y añadir su nombre a esta lista. Ver Levels/README.md.
+packs:
+  - campaign

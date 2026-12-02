@@ -13,8 +13,17 @@ let door;
 
 // Music
 const backgroundMusic = new SoundWave("./Assets/Music/Fell.mp3")
+let backgroundMusicInstance = null;
 
-const initLevel = () => {
+// Reproduce la música en bucle solo si no está sonando ya
+const playBackgroundMusic = () => {
+    if (backgroundMusicInstance && backgroundMusicInstance.isPlaying()) return;
+    // Con teclado (Enter) LittleJS no reanuda el AudioContext; se hace aquí
+    if (!audioIsRunning()) audioContext.resume();
+    backgroundMusicInstance = backgroundMusic.play(null, 1, 1, 1, true);
+}
+
+const initLevel = (playerPos = vec2(0, -7), size = playerSize) => {
     setCameraPos(initialCameraPos);
     setCameraScale(initialCameraScale);
 
@@ -23,7 +32,7 @@ const initLevel = () => {
     door = null;
 
     // Setup first player
-    const firstInstace = new Player(vec2(0, -7), vec2(playerSize));
+    const firstInstace = new Player(playerPos, vec2(size));
     firstInstace.setIsActive(true);
     instancesPlayer.push(firstInstace);
 

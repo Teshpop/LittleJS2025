@@ -1,0 +1,28 @@
+# Fracta — nivel 7
+name: Nivel 7
+author: Pedro Tello
+description: "Conmutador: el botón central abre la zona izquierda y cierra la derecha"
+
+buttons:
+  - { id: button1, pos: [-6.125, -6.25] }  # rendija 1.1
+  - { id: button2, pos: [6.125, 4.5] }  # zona derecha (1.85)
+  - { id: button3, pos: [0, 4] }  # conmutador
+  - { id: button4, pos: [-6.125, 4.5] }  # zona izquierda (1.45)
+
+doors:
+  # Bloque conmutador: pasa de la entrada izquierda a la derecha
+  - { button: button3, from: [-6.125, 0.5], to: [6.125, 0.5], size: [1.85, 1] }
+
+walls:
+  # Zona izquierda
+  - { pos: [-7.55, 0.5], size: [1.4, 1] }
+  - { pos: [-4.2, 0.5], size: [2.4, 1] }
+  - { pos: [-3.5, 4.25], size: [1, 6.5] }
+  # Zona derecha
+  - { pos: [4.1, 0.5], size: [2.2, 1] }
+  - { pos: [7.65, 0.5], size: [1.2, 1] }
+  - { pos: [3.5, 4.25], size: [1, 6.5] }
+  # Celda inferior izquierda (rendija 1.1 lateral)
+  - { pos: [-5.625, -3.5], size: [5.25, 1] }
+  - { pos: [-3.5, -7.55], size: [1, 1.9] }
+  - { pos: [-3.5, -4.75], size: [1, 1.5] }

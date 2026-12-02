@@ -24,16 +24,14 @@ class Goal extends EngineObject
     {
         super.collideWithObject(object);
 
-        if(object.tag != null)
+        // Solo el jugador activa la meta; muros, puertas y botones se ignoran
+        if(object.tag === "player" && !this.isActive)
         {
-
-            this.setIsActive(object.tag === "player");
-            console.log("cambio de nivel")
-            LoadScene(this.levelName)
-        }
-        else
-        {
-            console.error("Object does not have tag property")
+            this.setIsActive(true);
+            // Guarda el nivel como completado (Scenes/Progress.js)
+            if (LevelRegistry.has(currentLevel)) Progress.markCompleted(currentLevel);
+            // No se cambia de escena dentro de la colisión: se aplica al final del frame
+            RequestScene(this.levelName);
         }
     }
 }

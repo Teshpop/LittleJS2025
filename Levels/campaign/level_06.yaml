@@ -1,0 +1,26 @@
+# Fracta — nivel 6
+name: Nivel 6
+author: Pedro Tello
+description: "Tres divisiones: la rendija mínima abre la zona derecha"
+
+buttons:
+  - { id: button1, pos: [-5.75, -6.25] }  # rendija 1.1, abre la compuerta
+  - { id: button2, pos: [-6.125, 4.5] }
+  - { id: button3, pos: [6.125, 4] }
+
+doors:
+  - { button: button1, from: [6.125, -0.5], to: [9.5, -0.5], size: [1.85, 1] }
+
+walls:
+  # Zona superior derecha
+  - { pos: [3.5, 3.25], size: [1, 8.5] }
+  - { pos: [4.6, -0.5], size: [1.2, 1] }
+  - { pos: [7.65, -0.5], size: [1.2, 1] }
+  # Cámara superior izquierda (rendija 1.45 abajo)
+  - { pos: [-7.55, 0.5], size: [1.4, 1] }
+  - { pos: [-4.2, 0.5], size: [2.4, 1] }
+  - { pos: [-3.5, 4.25], size: [1, 6.5] }
+  # Celda inferior izquierda (rendija 1.1 en el techo)
+  - { pos: [-7.925, -3.5], size: [0.65, 1] }
+  - { pos: [-4.75, -3.5], size: [3.5, 1] }
+  - { pos: [-3.5, -6.25], size: [1, 4.5] }

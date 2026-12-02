@@ -1,3 +1,6 @@
+// Curvatura del fish-eye (MenuScreen la usa también para corregir el ratón)
+const crtFishEyeStrength = 0.25;
+
 const televisionShader = `
 float hash(vec2 p)
 {
@@ -14,7 +17,7 @@ void mainImage(out vec4 c, vec2 p)
     vec2 centered = uv - 0.5;
 
     // ----- Fish-eye -----
-    float strength = 0.25; // mayor valor = más curva
+    float strength = ${crtFishEyeStrength.toFixed(3)}; // mayor valor = más curva
     float r = length(centered);
     float theta = atan(centered.y, centered.x);
     float r2 = r / (1.0 - strength * r * r);

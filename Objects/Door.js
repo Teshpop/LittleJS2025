@@ -24,8 +24,6 @@ class Door extends EngineObject {
 
         if (allButtonsActive) {
 
-            this.cameraEffects.applyShake();
-
             if (this.delayOpenDoorActive) {
                 this.delayOpenDoor.set(2);
                 this.delayOpenDoorActive = false;

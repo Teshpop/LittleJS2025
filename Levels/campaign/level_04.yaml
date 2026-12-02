@@ -1,0 +1,22 @@
+# Fracta — nivel 4
+name: Nivel 4
+author: Pedro Tello
+description: "Dividirse dos veces: la llave abre la compuerta de la zona derecha"
+
+buttons:
+  - { id: button1, pos: [-6, -5.5] }  # llave (rendija 1.45)
+  - { id: button2, pos: [6.125, 4] }
+
+doors:
+  # Compuerta: se esconde en el muro al pulsar la llave
+  - { button: button1, from: [6.125, -0.5], to: [9.5, -0.5], size: [1.85, 1] }
+
+walls:
+  # Cámara inferior izquierda con rendija lateral
+  - { pos: [-5.375, -3], size: [5.75, 1] }
+  - { pos: [-3, -7.475], size: [1, 2.05] }
+  - { pos: [-3, -4.25], size: [1, 1.5] }
+  # Zona superior derecha
+  - { pos: [3.5, 3.25], size: [1, 8.5] }
+  - { pos: [4.6, -0.5], size: [1.2, 1] }
+  - { pos: [7.65, -0.5], size: [1.2, 1] }

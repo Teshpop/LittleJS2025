@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# IDE (JetBrains)
+.idea/
+
+# Builds empaquetadas
+*.zip
+
+# Salidas de trabajo de Claude
+Claude outputs/

@@ -9,7 +9,8 @@ function gameInit()
 
     LoadScene("menu");
 
-    new PostProcessPlugin(televisionShader);
+    // true: el overlay (UI de menú/créditos) también pasa por el shader CRT
+    new PostProcessPlugin(televisionShader, true);
 }
 
 function gameUpdate()
@@ -31,6 +32,12 @@ function gameUpdatePost()
 {
     // called after physics and objects are updated
     // setup camera and prepare for render
+
+    // Cambio de escena solicitado durante el update de objetos (Goal)
+    if (pendingScene)
+    {
+        LoadScene(pendingScene);
+    }
 }
 
 function gameRender()
@@ -45,5 +52,8 @@ function gameRenderPost()
     // draw effects or hud that appear above all objects
 }
 
-engineInit(gameInit, gameUpdate, gameUpdatePost, gameRender, gameRenderPost);
+// Los niveles (Levels/) y la fuente de la UI se cargan antes de arrancar el motor
+Promise.all([loadLevelPacks(), loadUIFont()]).then(() => {
+    engineInit(gameInit, gameUpdate, gameUpdatePost, gameRender, gameRenderPost);
+});
 

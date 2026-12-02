@@ -1,0 +1,32 @@
+# Fracta — nivel 9
+name: Nivel 9
+author: Pedro Tello
+description: "Antesala estrecha: elige bien quién se queda encerrado y quién sale"
+
+buttons:
+  - { id: button1, pos: [6.125, -4.5] }  # libre
+  - { id: button2, pos: [6.125, 4.5] }  # encierra y cierra la celda inferior
+  - { id: button3, pos: [-6.125, -6.25] }  # rendija 1.1
+  - { id: button4, pos: [-6.125, 4.5] }  # rendija 1.45, encierra
+
+doors:
+  - { button: button2, from: [9.5, 0.5], to: [6.125, 0.5], size: [1.85, 1] }
+  - { button: button2, from: [-9.5, -6.05], to: [-3.5, -6.05], size: [1, 1.1] }
+  - { button: button4, from: [-9.5, 0.5], to: [-6.125, 0.5], size: [1.85, 1] }
+
+walls:
+  # Antesala de la salida (rendija 1.45)
+  - { pos: [-2.5, 3.75], size: [1, 7.5] }
+  - { pos: [2.5, 3.75], size: [1, 7.5] }
+  - { pos: [-1.3625, 3.5], size: [1.275, 1] }
+  - { pos: [1.3625, 3.5], size: [1.275, 1] }
+  # Cámara derecha
+  - { pos: [4.1, 0.5], size: [2.2, 1] }
+  - { pos: [7.65, 0.5], size: [1.2, 1] }
+  # Cámara izquierda
+  - { pos: [-7.55, 0.5], size: [1.4, 1] }
+  - { pos: [-4.2, 0.5], size: [2.4, 1] }
+  # Celda inferior izquierda (rendija 1.1 lateral)
+  - { pos: [-5.625, -3.5], size: [5.25, 1] }
+  - { pos: [-3.5, -7.55], size: [1, 1.9] }
+  - { pos: [-3.5, -4.75], size: [1, 1.5] }

@@ -1,0 +1,23 @@
+# Fracta — nivel 5
+name: Nivel 5
+author: Pedro Tello
+description: "El orden importa: el botón de la izquierda cierra la zona derecha"
+
+buttons:
+  - { id: button1, pos: [6.125, 4] }
+  - { id: button2, pos: [-6.125, 4.5] }  # cierra la zona derecha
+  - { id: button3, pos: [-5.5, -5.5] }
+
+doors:
+  # Compuerta: sale del muro y cierra la entrada
+  - { button: button2, from: [9.5, -0.5], to: [6.125, -0.5], size: [1.85, 1] }
+
+walls:
+  # Zona superior derecha
+  - { pos: [3.5, 3.25], size: [1, 8.5] }
+  - { pos: [4.6, -0.5], size: [1.2, 1] }
+  - { pos: [7.65, -0.5], size: [1.2, 1] }
+  # Cámara superior izquierda con rendija lateral
+  - { pos: [-5.625, 1.5], size: [5.25, 1] }
+  - { pos: [-3.5, 2.75], size: [1, 1.5] }
+  - { pos: [-3.5, 6.225], size: [1, 2.55] }

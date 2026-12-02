@@ -1,0 +1,14 @@
+# Fracta — nivel 1
+name: Nivel 1
+author: Pedro Tello
+description: "Pulsa el botón para abrir la salida"
+
+buttons:
+  - { id: button1, pos: [0, 0] }
+
+# Controles pintados en el suelo (UI diegética)
+hints:
+  - { type: move,    pos: [-4.6, -5.8] }
+  - { type: split,   pos: [4.3, -5.8] }
+  - { type: switch,  pos: [4.3, 3.8] }
+  - { type: restart, pos: [-4.4, 3.8] }

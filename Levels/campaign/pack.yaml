@@ -1,0 +1,17 @@
+# Campaña principal. El orden de "levels" es el orden de juego:
+# al llegar a la meta se pasa al siguiente; tras el último se carga "onComplete".
+name: Fracta
+author: Pedro Tello
+onComplete: menu
+
+levels:
+  - level_01
+  - level_02
+  - level_03
+  - level_04
+  - level_05
+  - level_06
+  - level_07
+  - level_08
+  - level_09
+  - level_10

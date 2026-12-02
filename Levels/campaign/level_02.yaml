@@ -1,0 +1,18 @@
+# Fracta — nivel 2
+name: Nivel 2
+author: Pedro Tello
+description: "Divídete y cambia de fragmento para pulsar dos botones"
+
+buttons:
+  - { id: button1, pos: [5, 0] }
+  - { id: button2, pos: [-5, 0] }
+
+doors:
+  # Obstacles
+  - { button: button1, from: [8, -4], to: [4.9, -4], size: [1.8, 1] }
+
+walls:
+  - { pos: [2, -1], size: [1, 7] }  # B
+  - { pos: [5.5, 2], size: [6, 1] }  # A
+  - { pos: [3, -4], size: [2, 1] }  # C
+  - { pos: [7.3, -4], size: [3, 1] }  # D
